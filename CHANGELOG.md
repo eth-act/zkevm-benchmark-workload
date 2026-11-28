@@ -1,0 +1,9 @@
+# Changelog
+
+## [0.20.1](https://github.com/eth-act/zkevm-benchmark-workload/compare/v0.20.0...v0.20.1) (2026-11-28)
+
+
+### Features
+
+* export batch archives in parallel ([#332](https://github.com/eth-act/zkevm-benchmark-workload/issues/332)) ([532fd15](https://github.com/eth-act/zkevm-benchmark-workload/commit/532fd15d87f4e3f5ad1553a234efef9c53f17961))
+* migrate collected stateless inputs to tests-zkevm v21.0.7 ([#330](https://github.com/eth-act/zkevm-benchmark-workload/issues/330)) ([b1400ae](https://github.com/eth-act/zkevm-benchmark-workload/commit/b1400ae43b89566a49fe73a6190de28734e99974))
