@@ -123,7 +123,7 @@ mod tests {
             (
                 ExecutionClient::Ethrex,
                 StatelessValidatorKind::Ethrex,
-                "32.0.0-rc.1",
+                "33.0.0-rc.1",
                 &all[..],
             ),
             (

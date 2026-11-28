@@ -89,7 +89,7 @@ Each loaded block becomes one benchmark fixture, named from the original EEST te
 
 Every execution client receives `statelessInputBytes` unchanged on stdin and compares public values with `statelessOutputBytes`.
 Reth `0.1.0-rc.9` supports OpenVM, Pico, SP1, and ZisK.
-Ethrex `32.0.0-rc.1` and Zesu `tests@v21.0.7` support OpenVM, SP1, and ZisK.
+Ethrex `33.0.0-rc.1` and Zesu `tests@v21.0.7` support OpenVM, SP1, and ZisK.
 Nimbus `v0.4.0-alpha` and Nethermind `2.3.0-preview+6` support SP1 and ZisK.
 Zilkworm `0.1.0-alpha.8` supports SP1 only.
 
