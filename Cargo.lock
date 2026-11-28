@@ -615,7 +615,7 @@ checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 
 [[package]]
 name = "benchmark-runner"
-version = "0.1.0"
+version = "0.20.1"
 dependencies = [
  "anyhow",
  "auto_impl",
@@ -1424,7 +1424,7 @@ dependencies = [
 
 [[package]]
 name = "ere-hosts"
-version = "0.1.0"
+version = "0.20.1"
 dependencies = [
  "anyhow",
  "benchmark-runner",
@@ -4751,7 +4751,7 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
 name = "witness-generator-spec-cli"
-version = "0.1.0"
+version = "0.20.1"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -4930,7 +4930,7 @@ dependencies = [
 
 [[package]]
 name = "zkevm-metrics"
-version = "0.1.0"
+version = "0.20.1"
 dependencies = [
  "chrono",
  "serde",
