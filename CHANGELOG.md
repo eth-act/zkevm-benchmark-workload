@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.2](https://github.com/eth-act/zkevm-benchmark-workload/compare/v0.20.1...v0.20.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* update ere-guests to v0.20.3 ([#337](https://github.com/eth-act/zkevm-benchmark-workload/issues/337)) ([f0c9d1b](https://github.com/eth-act/zkevm-benchmark-workload/commit/f0c9d1b680c6227a3aafcf0196572f8c6565936b))
+
 ## [0.20.1](https://github.com/eth-act/zkevm-benchmark-workload/compare/v0.20.0...v0.20.1) (2026-11-28)
 
 
