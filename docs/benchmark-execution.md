@@ -208,7 +208,7 @@ When `--proofs-url` is used, the archive is downloaded, extracted to a temporary
 
 ## Guest Artifact Resolution
 
-Default guests are the ones registered in the `artifact-registry.json` of the pinned `ere-guests v0.20.2` dependency.
+Default guests are the ones registered in the `artifact-registry.json` of the pinned `ere-guests v0.20.3` dependency.
 The downloader fetches the ELF and Program VK from their registered URLs and fails if either sha256 differs from the registered value.
 It needs no `GH_TOKEN` or `GITHUB_TOKEN`.
 To use the guests of another ere-guests tag or commit, point the `stateless-validator-*` dependencies at it.

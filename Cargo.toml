@@ -100,14 +100,14 @@ zkevm-metrics = { path = "crates/metrics" }
 benchmark-runner = { path = "crates/benchmark-runner" }
 
 # ere
-ere-dockerized = { git = "https://github.com/eth-act/ere", tag = "v0.20.2" }
-ere-cluster-client-zisk = { git = "https://github.com/eth-act/ere", tag = "v0.20.2" }
-ere-util-tokio = { git = "https://github.com/eth-act/ere", tag = "v0.20.2" }
+ere-dockerized = { git = "https://github.com/eth-act/ere", tag = "v0.20.4" }
+ere-cluster-client-zisk = { git = "https://github.com/eth-act/ere", tag = "v0.20.4" }
+ere-util-tokio = { git = "https://github.com/eth-act/ere", tag = "v0.20.4" }
 
 # ere-guests
-stateless-validator-catalog = { git = "https://github.com/eth-act/ere-guests", tag = "v0.20.2" }
-stateless-validator-common = { git = "https://github.com/eth-act/ere-guests", tag = "v0.20.2" }
-stateless-validator-downloader = { git = "https://github.com/eth-act/ere-guests", tag = "v0.20.2" }
+stateless-validator-catalog = { git = "https://github.com/eth-act/ere-guests", tag = "v0.20.3" }
+stateless-validator-common = { git = "https://github.com/eth-act/ere-guests", tag = "v0.20.3" }
+stateless-validator-downloader = { git = "https://github.com/eth-act/ere-guests", tag = "v0.20.3" }
 
 # alloy
 alloy-consensus = { version = "=2.1.1", default-features = false }

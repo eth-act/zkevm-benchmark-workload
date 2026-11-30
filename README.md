@@ -17,11 +17,11 @@ This repository benchmarks Ethereum stateless-validator guests across multiple z
 - **`crates/witness-generator-spec-cli`**: separate CLI and library for producing and publishing benchmark-ready EEST stateless fixtures from CL/EL RPC endpoints.
 
 Reth `v0.1.0-rc.9` supports OpenVM, Pico, SP1, and ZisK.
-Ethrex `v33.0.0-rc.1` and Zesu `tests@v21.0.7` support OpenVM, SP1, and ZisK.
+Ethrex `v33.0.0` and Zesu `tests@v21.0.7` support OpenVM, SP1, and ZisK.
 Nimbus `v0.4.0-alpha` and Nethermind `v2.3.0-preview+6` support SP1 and ZisK.
 Zilkworm `v0.1.0-alpha.8` supports SP1 only.
-The workspace pins [ere-guests v0.20.2](https://github.com/eth-act/ere-guests/releases/tag/v0.20.2)
-and Ere v0.20.2. Default guests are downloaded from the URLs in the ere-guests artifact registry and
+The workspace pins [ere-guests v0.20.3](https://github.com/eth-act/ere-guests/releases/tag/v0.20.3)
+and Ere v0.20.4. Default guests are downloaded from the URLs in the ere-guests artifact registry and
 checked against the registered sha256. They need no GitHub authentication.
 Compatible custom artifacts can use `--bin-path` or `--guest-artifact-base-url`.
 

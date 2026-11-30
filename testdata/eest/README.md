@@ -30,7 +30,7 @@ and run both tests.
 
 Pick tests that every client in `e2e.rs` validates correctly. Leave out the tests that ere-guests lists as
 expected failures in
-[`zkvm_execution.rs`](https://github.com/eth-act/ere-guests/blob/v0.20.2/crates/stateless-validator-test/tests/zkvm_execution.rs).
+[`zkvm_execution.rs`](https://github.com/eth-act/ere-guests/blob/v0.20.3/crates/stateless-validator-test/tests/zkvm_execution.rs).
 
 `tests-zkevm@v21.0.7` fixtures carry no `opcode_count_per_block` metadata, so the loader test does not check
 opcode counts.
