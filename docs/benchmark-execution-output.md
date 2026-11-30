@@ -195,7 +195,7 @@ These values estimate proving work. They are not prices, execution cycles, or me
 | ZisK | Trace cells | `base`, `precompile`, `memory`, `opcode`, `main` |
 | Pico | Unpadded main-trace cells of the RISC-V chips, summed across chunks | `rv64`, `precompile`, `system` |
 
-Component names and units follow [Ere v0.20.2](https://github.com/eth-act/ere/tree/v0.20.2/crates/prover).
+Component names and units follow [Ere v0.20.4](https://github.com/eth-act/ere/tree/v0.20.4/crates/prover).
 Raw costs must not be compared across zkVMs, SDK versions, Ere revisions, or estimator settings.
 
 `peak_heap_bytes` comes from Ere's `profile`, which runs the same cost estimator and counts the guest memory bytes read or written outside the ELF segments, the stack and the memory the zkVM reserves. OpenVM counts whole 16-byte leaves.

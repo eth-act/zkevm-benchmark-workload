@@ -1364,8 +1364,8 @@ checksum = "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
 
 [[package]]
 name = "ere-catalog"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere?tag=v0.20.2#4d21321114d3423f67c8e447e4b1d9f1b786789f"
+version = "0.20.4"
+source = "git+https://github.com/eth-act/ere?tag=v0.20.4#f37c6f4a2e622c3368e23a2c8bb8b7ffca3e2d76"
 dependencies = [
  "ere-util-build",
  "serde",
@@ -1374,8 +1374,8 @@ dependencies = [
 
 [[package]]
 name = "ere-cluster-client-zisk"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere?tag=v0.20.2#4d21321114d3423f67c8e447e4b1d9f1b786789f"
+version = "0.20.4"
+source = "git+https://github.com/eth-act/ere?tag=v0.20.4#f37c6f4a2e622c3368e23a2c8bb8b7ffca3e2d76"
 dependencies = [
  "bincode",
  "ere-compiler-core",
@@ -1394,21 +1394,21 @@ dependencies = [
 
 [[package]]
 name = "ere-codec"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere?tag=v0.20.2#4d21321114d3423f67c8e447e4b1d9f1b786789f"
+version = "0.20.4"
+source = "git+https://github.com/eth-act/ere?tag=v0.20.4#f37c6f4a2e622c3368e23a2c8bb8b7ffca3e2d76"
 
 [[package]]
 name = "ere-compiler-core"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere?tag=v0.20.2#4d21321114d3423f67c8e447e4b1d9f1b786789f"
+version = "0.20.4"
+source = "git+https://github.com/eth-act/ere?tag=v0.20.4#f37c6f4a2e622c3368e23a2c8bb8b7ffca3e2d76"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "ere-dockerized"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere?tag=v0.20.2#4d21321114d3423f67c8e447e4b1d9f1b786789f"
+version = "0.20.4"
+source = "git+https://github.com/eth-act/ere?tag=v0.20.4#f37c6f4a2e622c3368e23a2c8bb8b7ffca3e2d76"
 dependencies = [
  "anyhow",
  "ere-catalog",
@@ -1440,8 +1440,8 @@ dependencies = [
 
 [[package]]
 name = "ere-prover-core"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere?tag=v0.20.2#4d21321114d3423f67c8e447e4b1d9f1b786789f"
+version = "0.20.4"
+source = "git+https://github.com/eth-act/ere?tag=v0.20.4#f37c6f4a2e622c3368e23a2c8bb8b7ffca3e2d76"
 dependencies = [
  "anyhow",
  "auto_impl",
@@ -1461,8 +1461,8 @@ dependencies = [
 
 [[package]]
 name = "ere-server-api"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere?tag=v0.20.2#4d21321114d3423f67c8e447e4b1d9f1b786789f"
+version = "0.20.4"
+source = "git+https://github.com/eth-act/ere?tag=v0.20.4#f37c6f4a2e622c3368e23a2c8bb8b7ffca3e2d76"
 dependencies = [
  "prost",
  "serde",
@@ -1471,8 +1471,8 @@ dependencies = [
 
 [[package]]
 name = "ere-server-client"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere?tag=v0.20.2#4d21321114d3423f67c8e447e4b1d9f1b786789f"
+version = "0.20.4"
+source = "git+https://github.com/eth-act/ere?tag=v0.20.4#f37c6f4a2e622c3368e23a2c8bb8b7ffca3e2d76"
 dependencies = [
  "ere-prover-core",
  "ere-server-api",
@@ -1483,24 +1483,24 @@ dependencies = [
 
 [[package]]
 name = "ere-util-build"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere?tag=v0.20.2#4d21321114d3423f67c8e447e4b1d9f1b786789f"
+version = "0.20.4"
+source = "git+https://github.com/eth-act/ere?tag=v0.20.4#f37c6f4a2e622c3368e23a2c8bb8b7ffca3e2d76"
 dependencies = [
  "cargo_metadata",
 ]
 
 [[package]]
 name = "ere-util-tokio"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere?tag=v0.20.2#4d21321114d3423f67c8e447e4b1d9f1b786789f"
+version = "0.20.4"
+source = "git+https://github.com/eth-act/ere?tag=v0.20.4#f37c6f4a2e622c3368e23a2c8bb8b7ffca3e2d76"
 dependencies = [
  "tokio",
 ]
 
 [[package]]
 name = "ere-verifier-core"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere?tag=v0.20.2#4d21321114d3423f67c8e447e4b1d9f1b786789f"
+version = "0.20.4"
+source = "git+https://github.com/eth-act/ere?tag=v0.20.4#f37c6f4a2e622c3368e23a2c8bb8b7ffca3e2d76"
 dependencies = [
  "auto_impl",
  "ere-codec",
@@ -1509,8 +1509,8 @@ dependencies = [
 
 [[package]]
 name = "ere-verifier-zisk"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere?tag=v0.20.2#4d21321114d3423f67c8e447e4b1d9f1b786789f"
+version = "0.20.4"
+source = "git+https://github.com/eth-act/ere?tag=v0.20.4#f37c6f4a2e622c3368e23a2c8bb8b7ffca3e2d76"
 dependencies = [
  "bincode",
  "ere-util-build",
@@ -3679,8 +3679,8 @@ checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 
 [[package]]
 name = "stateless-validator-catalog"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere-guests?tag=v0.20.2#963dbc8d52eaa26a066be1ea891084fde144a69a"
+version = "0.20.3"
+source = "git+https://github.com/eth-act/ere-guests?tag=v0.20.3#9f81852cab2114471a72b47a84a0dde02c5bdf8b"
 dependencies = [
  "serde",
  "serde_json",
@@ -3689,8 +3689,8 @@ dependencies = [
 
 [[package]]
 name = "stateless-validator-common"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere-guests?tag=v0.20.2#963dbc8d52eaa26a066be1ea891084fde144a69a"
+version = "0.20.3"
+source = "git+https://github.com/eth-act/ere-guests?tag=v0.20.3#9f81852cab2114471a72b47a84a0dde02c5bdf8b"
 dependencies = [
  "libssz",
  "libssz-derive",
@@ -3702,8 +3702,8 @@ dependencies = [
 
 [[package]]
 name = "stateless-validator-downloader"
-version = "0.20.2"
-source = "git+https://github.com/eth-act/ere-guests?tag=v0.20.2#963dbc8d52eaa26a066be1ea891084fde144a69a"
+version = "0.20.3"
+source = "git+https://github.com/eth-act/ere-guests?tag=v0.20.3#9f81852cab2114471a72b47a84a0dde02c5bdf8b"
 dependencies = [
  "anyhow",
  "ere-catalog",
