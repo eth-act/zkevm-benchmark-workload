@@ -562,8 +562,9 @@ def check_download(
 
 def iter_archive_files(archive_path: Path) -> Iterator[tuple[str, IO[bytes]]]:
     """Yield the name and contents of each regular file in a .tar.zst archive."""
-    # Large batches may use a long zstd window (`zstd_window_log` up to 31),
-    # which exceeds the decoder's default limit.
+    # The exporter writes a 128 MiB window, which the decoder accepts by default.
+    # Archives written with the removed `zstd_window_log` option can declare up
+    # to 2 GiB, so raise the limit to read those too.
     decompressor = zstandard.ZstdDecompressor(max_window_size=2**31)
     with archive_path.open("rb") as archive_file:
         reader = decompressor.stream_reader(archive_file)

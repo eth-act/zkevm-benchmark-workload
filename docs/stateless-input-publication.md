@@ -23,9 +23,12 @@ Each archive contains directly executable EEST `blockchain_test_engine` fixtures
 under `blockchain_tests_engine/` and describes them in `.meta/manifest.json`.
 Individual fixtures are not published as standalone public objects.
 
-Large batches compress far better with a long zstd window. Set `zstd_window_log`
-in the config to enable it. An archive written with `zstd_window_log = 31` needs
-`zstd --long=31` or a decoder with a 2 GiB window limit to extract.
+Archives are compressed with zstd level 1, a 128 MiB window and long distance
+matching. Most of a batch's redundancy is between fixtures, and a fixture is
+several megabytes, so the window matters much more than the level. 128 MiB is
+the largest window `zstd -d` and `tar --zstd` accept without `--long`, so
+extraction needs no flags and about 135 MB of memory. The settings are constants
+in `crates/witness-generator-spec-cli/src/export.rs`.
 
 ## Generated Catalog Files
 
@@ -123,8 +126,9 @@ sudo -u stateless-inputs RUST_LOG=info /usr/local/bin/witness-generator-spec-cli
 `migrate` logs each artifact it can't fix, leaves it as it was, and exits with an
 error at the end. Then rebuild every archive and the catalog with
 `export --force`, publish, and start the timers again. A batch takes about 8 s
-of one core to export, so pass `--jobs` here too. The archive checksums change,
-so `batches.jsonl` and `SHA256SUMS` change too.
+of one core to export, so pass `--jobs` here too. Each job needs about 205 MB of
+memory for the compressor. The archive checksums change, so `batches.jsonl` and
+`SHA256SUMS` change too.
 
 ```bash
 sudo -u stateless-inputs RUST_LOG=info flock /data/stateless-inputs/.export-publish.lock \
