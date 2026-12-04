@@ -136,6 +136,61 @@ sudo -u stateless-inputs RUST_LOG=info flock /data/stateless-inputs/.export-publ
     --config /etc/witness-generator-spec-cli/sepolia.toml --force --jobs 4
 ```
 
+### Recompressing archives written before the 128 MiB window
+
+Archives exported before #339 were written with zstd level 3, and are about 3.5
+times larger than the ones `export` writes now.
+`scripts/recompress_stateless_input_batches.py` rewrites them with the current
+settings. Only the compression changes. The tar inside each archive stays byte
+for byte the same, and so do the file names. The size and sha256 of each archive
+change, so `batches.jsonl`, `SHA256SUMS`, `manifest.json` and `index.html`
+change too.
+
+The script works on the local archives and leaves the catalog and the uploads
+to `export` and `publish-r2`. It replaces the archives in chunks, and for each
+chunk it runs both commands while holding the lock of the exporter and publisher
+units, so the timers can stay enabled. Before it replaces an archive, it checks
+that the new one decompresses to the same tar, has a 128 MiB window and passes
+`zstd -t`. After each publish it downloads the chunk from the public URL and
+checks the size and sha256 of each archive.
+
+It needs Python 3.11 or newer and the `zstd` CLI. Run it as the user of the
+units, with the publisher's environment. `export` runs inside the same unit, so
+give it the memory the exporter needs:
+
+```bash
+sudo install -m 755 scripts/recompress_stateless_input_batches.py /usr/local/bin/
+sudo systemd-run --unit=recompress-batches --collect \
+    --uid=stateless-inputs --gid=stateless-inputs \
+    -p EnvironmentFile=/etc/witness-generator-spec-cli/r2.env \
+    -p MemoryHigh=1536M -p MemoryMax=2G -p Nice=19 \
+    -p KillMode=mixed -p TimeoutStopSec=30min \
+    -E RUST_LOG=info \
+    /usr/local/bin/recompress_stateless_input_batches.py \
+    --config /etc/witness-generator-spec-cli/sepolia.toml \
+    --public-url https://<public-host>/testnets/sepolia
+journalctl -fu recompress-batches
+```
+
+`--dry-run` lists what a run would do, and `--only 12271000-12271099` limits it
+to some batches. `systemctl stop recompress-batches` stops it once the chunk in
+progress is published. With `KillMode=mixed` systemd signals only the script, so
+the `export` or `publish-r2` in progress isn't interrupted. A run that stopped or
+failed can be started again and continues where it left off, and a run over a
+finished dataset does nothing.
+
+The old archives are kept in `<out_root>/recompress/old`. To put one back, move
+it over the new one under the lock and rebuild the catalog. The next publisher
+run uploads it, and the script would recompress it again on its next run.
+
+```bash
+sudo -u stateless-inputs flock /data/stateless-inputs/.export-publish.lock sh -c '
+    mv -f /data/stateless-inputs/recompress/old/12271000-12271099.tar.zst \
+        /data/stateless-inputs/sepolia/exports/batches/ &&
+    /usr/local/bin/witness-generator-spec-cli export \
+        --config /etc/witness-generator-spec-cli/sepolia.toml'
+```
+
 Example systemd services and timers for this flow live in
 [`crates/witness-generator-spec-cli/systemd`](../crates/witness-generator-spec-cli/systemd/README.md).
 
