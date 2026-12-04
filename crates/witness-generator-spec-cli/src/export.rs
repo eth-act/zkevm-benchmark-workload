@@ -18,6 +18,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use tar::{Builder, Header};
 use tracing::{info, warn};
+use zstd::stream::{raw::CParameter, write::Encoder};
 
 use crate::{
     artifact::{
@@ -29,7 +30,16 @@ use crate::{
     config::CollectorConfig,
 };
 
-const ZSTD_LEVEL: i32 = 3;
+// zstd settings of a batch archive. Most of a batch's redundancy is between fixtures, and a fixture
+// is several megabytes, so the window matters far more than the level, and long distance matching
+// finds the repeats at level 1 speed. The window is 128 MiB, the largest one `zstd -d` and
+// `tar --zstd` decode without `--long`, so the window log must not go above 27. Encoding takes
+// about 205 MB of memory and decoding about 135 MB.
+const BATCH_ZSTD_LEVEL: i32 = 1;
+const BATCH_ZSTD_WINDOW_LOG: u32 = 27;
+const BATCH_ZSTD_LDM_HASH_LOG: u32 = 23;
+const BATCH_ZSTD_LDM_HASH_RATE_LOG: u32 = 4;
+const BATCH_ZSTD_LDM_MIN_MATCH: u32 = 24;
 const EXPORT_PROGRESS_EVERY: usize = 100;
 
 #[derive(Debug)]
@@ -549,18 +559,7 @@ fn write_batch_archive_part(
 ) -> anyhow::Result<WrittenBatchMetadata> {
     let file = fs::File::create(part_path)
         .with_context(|| format!("failed to create partial archive {}", part_path.display()))?;
-    let checksum_writer = ChecksumWriter::new(file);
-    let mut encoder = zstd::stream::write::Encoder::new(checksum_writer, ZSTD_LEVEL)
-        .context("failed to create zstd encoder")?;
-    if let Some(window_log) = config.zstd_window_log {
-        encoder
-            .window_log(window_log)
-            .context("failed to set zstd window log")?;
-        encoder
-            .long_distance_matching(true)
-            .context("failed to enable zstd long distance matching")?;
-    }
-    let mut tar = Builder::new(encoder);
+    let mut tar = Builder::new(batch_encoder(ChecksumWriter::new(file))?);
     let mut manifest_artifacts = Vec::with_capacity(artifacts.len());
 
     for descriptor in artifacts {
@@ -619,6 +618,26 @@ fn write_batch_archive_part(
         byte_length,
         sha256,
     })
+}
+
+/// The zstd encoder every batch archive is written with. The frame carries a content checksum, so
+/// `zstd -t` checks a downloaded archive.
+fn batch_encoder<W: Write>(writer: W) -> anyhow::Result<Encoder<'static, W>> {
+    let mut encoder =
+        Encoder::new(writer, BATCH_ZSTD_LEVEL).context("failed to create zstd encoder")?;
+    for parameter in [
+        CParameter::WindowLog(BATCH_ZSTD_WINDOW_LOG),
+        CParameter::EnableLongDistanceMatching(true),
+        CParameter::LdmHashLog(BATCH_ZSTD_LDM_HASH_LOG),
+        CParameter::LdmHashRateLog(BATCH_ZSTD_LDM_HASH_RATE_LOG),
+        CParameter::LdmMinMatch(BATCH_ZSTD_LDM_MIN_MATCH),
+        CParameter::ChecksumFlag(true),
+    ] {
+        encoder
+            .set_parameter(parameter)
+            .context("failed to set a zstd parameter")?;
+    }
+    Ok(encoder)
 }
 
 fn modified_at_unix_nanos(path: &Path) -> anyhow::Result<u64> {
@@ -838,9 +857,8 @@ mod tests {
     }
 
     #[test]
-    fn long_window_archive_declares_configured_window_log() {
-        let mut config = test_config("long_window", 2);
-        config.zstd_window_log = Some(31);
+    fn archive_declares_a_128_mib_window_and_a_checksum() {
+        let config = test_config("frame_header", 2);
         write_generated_artifact(&config, 0, B256::repeat_byte(0xaa));
         write_generated_artifact(&config, 1, B256::repeat_byte(0xbb));
 
@@ -848,8 +866,47 @@ mod tests {
 
         let header = fs::read(&exported[0]).unwrap();
         assert_eq!(&header[..4], &[0x28, 0xb5, 0x2f, 0xfd]);
-        let window_descriptor = header[5];
-        assert_eq!(u32::from(window_descriptor >> 3) + 10, 31);
+        let descriptor = header[4];
+        assert_eq!(descriptor & 0x20, 0, "a single-segment frame has no window");
+        assert_ne!(descriptor & 0x04, 0, "the frame has no content checksum");
+        // The window is 2^(10 + exponent) plus mantissa eighths of that.
+        let (exponent, mantissa) = (header[5] >> 3, header[5] & 0x07);
+        assert_eq!((u32::from(exponent) + 10, mantissa), (27, 0));
+    }
+
+    /// The default decoder has the window limit of `zstd -d` and `tar --zstd`, so what it reads
+    /// needs no `--long` flag.
+    #[test]
+    fn batch_encoder_finds_distant_repeats_and_the_default_decoder_reads_them() {
+        // Random bytes that repeat every 4 MiB, as a fixture repeats most of the previous one.
+        const CHUNK: usize = 4 << 20;
+        let mut state = 0x9e37_79b9_7f4a_7c15_u64;
+        let chunk = std::iter::repeat_with(|| {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            state.to_le_bytes()
+        })
+        .take(CHUNK / 8)
+        .flatten()
+        .collect::<Vec<u8>>();
+        let content = chunk.repeat(3);
+
+        let mut encoder = batch_encoder(Vec::new()).unwrap();
+        encoder.write_all(&content).unwrap();
+        let compressed = encoder.finish().unwrap();
+
+        assert!(
+            compressed.len() < CHUNK * 3 / 2,
+            "the repeats were not found: {} bytes",
+            compressed.len()
+        );
+        let mut decoded = Vec::new();
+        zstd::stream::read::Decoder::new(compressed.as_slice())
+            .unwrap()
+            .read_to_end(&mut decoded)
+            .unwrap();
+        assert!(decoded == content);
     }
 
     #[test]
@@ -1100,7 +1157,6 @@ mod tests {
             poll_interval: std::time::Duration::from_secs(4),
             request_timeout: std::time::Duration::from_secs(30),
             batch_size,
-            zstd_window_log: None,
             max_concurrency: 4,
             r2: None,
         }
