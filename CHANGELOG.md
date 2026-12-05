@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.3](https://github.com/eth-act/zkevm-benchmark-workload/compare/v0.20.2...v0.20.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* compress batch archives with a 128 MiB zstd window ([#339](https://github.com/eth-act/zkevm-benchmark-workload/issues/339)) ([bac2715](https://github.com/eth-act/zkevm-benchmark-workload/commit/bac2715c69b47f4c774ad022772e0eacb2a34798))
+
 ## [0.20.2](https://github.com/eth-act/zkevm-benchmark-workload/compare/v0.20.1...v0.20.2) (2026-11-30)
 
 
